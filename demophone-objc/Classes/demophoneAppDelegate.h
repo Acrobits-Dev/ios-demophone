@@ -28,8 +28,7 @@
  *
  * @section on_startup On Startup
  * On startup, the following important steps are taken to initialize libsoftphone and use it with our example GUI:
- * @see demophoneAppDelegate#applicationDidFinishLaunching:
- * - we get the references to our three view controllers with GUI elements
+ * @see demophoneAppDelegate#connectWindow:
  * - we create the main @ref Softphone::Instance and store the pointer to it. We change some configuration parameters and
  * signal that settings have been changed, so that libsoftphone can update its internal state
  * - we create the @ref SoftphoneObserverProxy with us as the @ref SoftphoneDelegate implementation and set it as
@@ -177,8 +176,6 @@
                                to:(Softphone::EventHistory::CallEvent::Pointer) otherCall;
 
 -(Call::Statistics) getStatisticsForCall:(Softphone::EventHistory::CallEvent::Pointer) call;
-
-- (void)applicationDidFinishLaunching:(UIApplication *)application;
 
 -(void)addStateChangeDelegate:(id<CallRedirectionStateChangeDelegate>)delegate;
 

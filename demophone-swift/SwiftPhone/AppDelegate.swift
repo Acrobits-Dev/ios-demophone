@@ -188,8 +188,11 @@ class AppDelegate: UIResponder
     /// Sets speaker mode on/off.
     func toggleSpeaker()
     {
-        let newSpeaker = SoftphoneBridge.instance().audio()?.getCallAudioRoute() != AudioRoute_Speaker
-        SoftphoneBridge.instance().audio()?.setCallAudioRoute(route: newSpeaker ? AudioRoute_Speaker : AudioRoute_Receiver)
+        
+        if let audioRoute = SoftphoneBridge.instance().audio()?.getCallAudioRoute() {
+            let newSpeaker = audioRoute.type != CurrentAudioRoute_Speaker
+            SoftphoneBridge.instance().audio()?.setCallAudioRoute(route: newSpeaker ? SoftphonePreferredAudioRoute.speaker() : SoftphonePreferredAudioRoute.default())
+        }
         
         refreshCallViews()
     }
@@ -870,22 +873,18 @@ extension AppDelegate: UIApplicationDelegate
         }
         
         sdkState = .terminating
-        SoftphoneBridge.instance().state()?.terminate()
-        
-        terminatingTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [self] timer in
-            if !(SoftphoneBridge.instance().state()?.isTerminated() ?? true) {
-                return
-            }
+        SoftphoneBridge.instance().state()?.requestTermination(within: 20) { [weak self] in
+            guard let self = self else { return }
             
-            sdkState = .stopped
-            terminatingTimer?.invalidate()
-            terminatingTimer = nil
+            self.sdkState = .stopped
+            self.terminatingTimer?.invalidate()
+            self.terminatingTimer = nil
             
-            terminatingCallbacks.forEach { callback in
+            self.terminatingCallbacks.forEach { callback in
                 callback()
             }
             
-            terminatingCallbacks.removeAll()
+            self.terminatingCallbacks.removeAll()
         }
     }
     
@@ -1112,7 +1111,7 @@ extension AppDelegate: SoftphoneDelegateBridge
         refreshCallViews()
     }
     
-    func onAudioRouteChanged(_ route: AudioRouteType)
+    func onAudioRouteChanged()
     {
         refreshCallViews()
     }

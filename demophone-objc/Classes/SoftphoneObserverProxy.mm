@@ -67,9 +67,9 @@ void SoftphoneObserverProxy::onMediaStatusChanged(Softphone::EventHistory::CallE
     [_delegate softphoneCall:call mediaStatusChanged:media];
 }
 
-void SoftphoneObserverProxy::onAudioRouteChanged(Softphone::AudioRoute::Type route)
+void SoftphoneObserverProxy::onAudioRouteChanged()
 {
-    [_delegate softphoneAudioRouteChanged:route];
+    [_delegate softphoneAudioRouteChanged];
 }
 
 void SoftphoneObserverProxy::onTransferOffered(Softphone::EventHistory::CallEvent::Pointer call)

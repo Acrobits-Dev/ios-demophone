@@ -1,13 +1,13 @@
 {
-  "originHash" : "afab0524eb8e23feec5eb09a085021686244849fc3dd6b923d2c63d9e3c801ae",
+  "originHash" : "fb8f7afa9a3f556f7f1d1cae201682f5993acd9f457e38a3d7268454efa87da8",
   "pins" : [
     {
-      "identity" : "softphoneswiftpackage-saas-video",
+      "identity" : "softphoneswiftpackage-saas",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Acrobits-Dev/SoftphoneSwiftPackage-saas-video",
+      "location" : "https://github.com/acrobits/SoftphoneSwiftPackage-saas.git",
       "state" : {
-        "revision" : "bdba5b32b7bef44ca374717f7c61f10871b86415",
-        "version" : "25.3.38"
+        "revision" : "952be9c4b33d439ddfc07773959d51761bbafdf4",
+        "version" : "26.0.2"
       }
     },
     {

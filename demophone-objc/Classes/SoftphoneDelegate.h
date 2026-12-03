@@ -46,7 +46,7 @@
 /// @brief Called when the hardware audio route changes, for example when the headset is plugged in or when bluetooth is
 /// connected. The receiver should update GUI to reflect the change, for example by updating the speaker button on/off
 /// state.
--(void) softphoneAudioRouteChanged:(Softphone::AudioRoute::Type)route;
+-(void) softphoneAudioRouteChanged;
 
 /// @brief Called to notify GUI that the call with callId received a REFER wifh an offered transfer. The transfer can be then
 /// accepted or rejected by calling @ref Softphone::InstanceEx::CallsEx::acceptOfferedTransfer or @ref

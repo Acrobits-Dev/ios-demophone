@@ -7,11 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A20000000000000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* SceneDelegate.swift */; };
 		5757E69C2508D57F00DD3ED0 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5757E69B2508D57F00DD3ED0 /* AppDelegate.swift */; };
 		5757E6A52508D58200DD3ED0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5757E6A42508D58200DD3ED0 /* Assets.xcassets */; };
 		5757E6A82508D58200DD3ED0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5757E6A62508D58200DD3ED0 /* LaunchScreen.storyboard */; };
-		C20241462FA9E4880020617A /* SoftphoneSwiftPackage-saas-video in Frameworks */ = {isa = PBXBuildFile; productRef = C20241452FA9E4880020617A /* SoftphoneSwiftPackage-saas-video */; };
+		A20000000000000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* SceneDelegate.swift */; };
 		C214B4F62EE1E680006B6B47 /* VideoScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C214B4F52EE1E680006B6B47 /* VideoScreenView.swift */; };
 		C214B4F82EE1E68E006B6B47 /* VideoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C214B4F72EE1E68E006B6B47 /* VideoViewModel.swift */; };
 		C218F4712D0C64C6000FCA01 /* SwiftPackage-sipisprovider in Frameworks */ = {isa = PBXBuildFile; productRef = C218F4702D0C64C6000FCA01 /* SwiftPackage-sipisprovider */; };
@@ -30,6 +29,7 @@
 		C2C3BEE82C1ACDBD0024838A /* NetworkExtensionSwiftPhone.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C2C3BEDE2C1ACDBD0024838A /* NetworkExtensionSwiftPhone.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C2C3BEEF2C1AEE050024838A /* NEAppPushManagerHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C3BEEE2C1AEE050024838A /* NEAppPushManagerHandler.swift */; };
 		C2C3BEF12C1AEE190024838A /* NEAppPushManagerConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C3BEF02C1AEE190024838A /* NEAppPushManagerConfig.swift */; };
+		C2C520A3309B80780062AC5E /* SoftphoneSwiftPackage-saas in Frameworks */ = {isa = PBXBuildFile; productRef = C2C520A2309B80780062AC5E /* SoftphoneSwiftPackage-saas */; };
 		C2E9E54A2EF078800023D7FE /* VideoPreviewRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E9E5492EF078800023D7FE /* VideoPreviewRepresentable.swift */; };
 		C2EB572D2A14E797000DDC13 /* provisioning.xml in Resources */ = {isa = PBXBuildFile; fileRef = C2EB572C2A14E797000DDC13 /* provisioning.xml */; };
 		C2ED35DF25640C3E00891CA1 /* rp.wav in Resources */ = {isa = PBXBuildFile; fileRef = C2ED35DC25640C3E00891CA1 /* rp.wav */; };
@@ -117,13 +117,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A20000000000000000000001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		5757E6982508D57F00DD3ED0 /* SwiftPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5757E69B2508D57F00DD3ED0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5757E6A42508D58200DD3ED0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5757E6A72508D58200DD3ED0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		5757E6A92508D58200DD3ED0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		579F6A452510BC430060336A /* SwiftPhone-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "SwiftPhone-Bridging-Header.h"; sourceTree = "<group>"; };
+		A20000000000000000000001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		C214B4F52EE1E680006B6B47 /* VideoScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoScreenView.swift; sourceTree = "<group>"; };
 		C214B4F72EE1E68E006B6B47 /* VideoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoViewModel.swift; sourceTree = "<group>"; };
 		C22DA98C2EEABB5E00B68896 /* VideoViewRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoViewRepresentable.swift; sourceTree = "<group>"; };
@@ -214,6 +214,7 @@
 				C2FE6A4025449797009FB20D /* UserNotifications.framework in Frameworks */,
 				C2FE6A3E2544975B009FB20D /* libz.tbd in Frameworks */,
 				C2FE6A3C25449730009FB20D /* MediaPlayer.framework in Frameworks */,
+				C2C520A3309B80780062AC5E /* SoftphoneSwiftPackage-saas in Frameworks */,
 				C2FE6A3A2544972B009FB20D /* CFNetwork.framework in Frameworks */,
 				C2FE6A3425449701009FB20D /* AudioToolbox.framework in Frameworks */,
 				C2FE6A32254496F9009FB20D /* CoreGraphics.framework in Frameworks */,
@@ -224,7 +225,6 @@
 				C2FE6A28254496D7009FB20D /* Security.framework in Frameworks */,
 				C2FE6A26254496CD009FB20D /* SystemConfiguration.framework in Frameworks */,
 				C2FE6A24254496C8009FB20D /* QuartzCore.framework in Frameworks */,
-				C20241462FA9E4880020617A /* SoftphoneSwiftPackage-saas-video in Frameworks */,
 				C2FE6A22254496BF009FB20D /* CoreMedia.framework in Frameworks */,
 				C2FE6A20254496B9009FB20D /* CoreVideo.framework in Frameworks */,
 				C2FE6A1E254496B1009FB20D /* CoreText.framework in Frameworks */,
@@ -521,7 +521,7 @@
 			);
 			name = SwiftPhone;
 			packageProductDependencies = (
-				C20241452FA9E4880020617A /* SoftphoneSwiftPackage-saas-video */,
+				C2C520A2309B80780062AC5E /* SoftphoneSwiftPackage-saas */,
 			);
 			productName = SwiftPhone;
 			productReference = 5757E6982508D57F00DD3ED0 /* SwiftPhone.app */;
@@ -601,7 +601,7 @@
 			mainGroup = 5757E68F2508D57F00DD3ED0;
 			packageReferences = (
 				C218F46F2D0C64C6000FCA01 /* XCRemoteSwiftPackageReference "SwiftPackage-sipisprovider" */,
-				C20241442FA9E4880020617A /* XCRemoteSwiftPackageReference "SoftphoneSwiftPackage-saas-video" */,
+				C2C520A1309B80780062AC5E /* XCRemoteSwiftPackageReference "SoftphoneSwiftPackage-saas" */,
 			);
 			productRefGroup = 5757E6992508D57F00DD3ED0 /* Products */;
 			projectDirPath = "";
@@ -868,7 +868,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = cz.acrobits.softphone.demophone;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "Demophone devel";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG VIDEO_FEATURE";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG VIDEO_FEATURES";
 				SWIFT_OBJC_BRIDGING_HEADER = "SwiftPhone/Bridge/SwiftPhone-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -1089,14 +1089,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		C20241442FA9E4880020617A /* XCRemoteSwiftPackageReference "SoftphoneSwiftPackage-saas-video" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Acrobits-Dev/SoftphoneSwiftPackage-saas-video";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 25.3.13;
-			};
-		};
 		C218F46F2D0C64C6000FCA01 /* XCRemoteSwiftPackageReference "SwiftPackage-sipisprovider" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/acrobits/SwiftPackage-sipisprovider";
@@ -1105,18 +1097,26 @@
 				minimumVersion = 1.0.0;
 			};
 		};
+		C2C520A1309B80780062AC5E /* XCRemoteSwiftPackageReference "SoftphoneSwiftPackage-saas" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/acrobits/SoftphoneSwiftPackage-saas.git";
+			requirement = {
+				kind = exactVersion;
+				version = 26.0.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		C20241452FA9E4880020617A /* SoftphoneSwiftPackage-saas-video */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C20241442FA9E4880020617A /* XCRemoteSwiftPackageReference "SoftphoneSwiftPackage-saas-video" */;
-			productName = "SoftphoneSwiftPackage-saas-video";
-		};
 		C218F4702D0C64C6000FCA01 /* SwiftPackage-sipisprovider */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C218F46F2D0C64C6000FCA01 /* XCRemoteSwiftPackageReference "SwiftPackage-sipisprovider" */;
 			productName = "SwiftPackage-sipisprovider";
+		};
+		C2C520A2309B80780062AC5E /* SoftphoneSwiftPackage-saas */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C2C520A1309B80780062AC5E /* XCRemoteSwiftPackageReference "SoftphoneSwiftPackage-saas" */;
+			productName = "SoftphoneSwiftPackage-saas";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

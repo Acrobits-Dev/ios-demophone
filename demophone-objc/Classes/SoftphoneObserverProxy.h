@@ -43,7 +43,7 @@ public:
     virtual void onMediaStatusChanged(Softphone::EventHistory::CallEvent::Pointer call,
                                       Call::MediaStatus const& media) override;
     
-	virtual void onAudioRouteChanged(Softphone::AudioRoute::Type route) override;
+	virtual void onAudioRouteChanged() override;
 	
     virtual ali::filesystem2::path getRingtoneFile(Softphone::EventHistory::CallEvent::Pointer call) override;
     

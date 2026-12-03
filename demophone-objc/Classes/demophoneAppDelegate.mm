@@ -9,6 +9,7 @@
  */
 
 #import "demophoneAppDelegate.h"
+#include "ali/ali_exception.h"
 #include "ali/ali_mac_str_utils.h"
 #include "ali/ali_xml_parser2_interface.h"
 #include "ali/ali_objc.h"
@@ -91,113 +92,113 @@ ali::string_literal sip_account{"<account id=\"sip\">"
 #endif
 					"</account>"};
 
-- (void)applicationDidFinishLaunching:(UIApplication *)application
-{
-    self.missedCallNotificationQueue = dispatch_queue_create("missed.call.notification.queue", DISPATCH_QUEUE_SERIAL);
-    self.pendingWorkItems = [NSMutableDictionary dictionary];
-    
-    
-    _stateChangeDelegates = [NSHashTable weakObjectsHashTable];
-    _sourceChangeDelegates = [NSHashTable weakObjectsHashTable];
-    _targetChangeDelegates = [NSHashTable weakObjectsHashTable];
-    
-    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"provisioning" ofType:@"xml"];
-    
-    NSError *error = nil;
-    NSString *fileContents = [NSString stringWithContentsOfFile:filePath
-                                                         encoding:NSUTF8StringEncoding
-                                                            error:&error];
-    if (fileContents)
-    {
-        // initialize the SDK with the SaaS license
-        if ([self initialize:fileContents error:&error])
-        {
-            // obtain the SDK instance
-            _softphone = Softphone::instance();
-            
-            Softphone::Preferences & preferences = _softphone->settings()->getPreferences();
-            preferences.trafficLogging.set(true);
-            preferences.echoSuppressionEnabled.set(true);
-            preferences.volumeBoostPlayback.set(1);
-            preferences.volumeBoostMicrophone.set(3);
-            preferences.maxNumberOfConcurrentCalls.overrideDefault(3);
-            
-            _softphoneObserverProxy = new SoftphoneObserverProxy(self);
-            _softphone->setObserver(_softphoneObserverProxy);
-            
-            [self setupCallRedirectionProxies];
-            [self setupBadgeCountChange];
-
-            bool const hasCT = NSClassFromString(@"CTCallCenter") != nil;
-            
-            if(hasCT && !([CXProvider class] && preferences.useCallKit.get()))
-            {
-                CTCallCenter *cc = [[CTCallCenter alloc] init];
-                cc.callEventHandler = ^(CTCall* call)
-                {
-                    NSLog(@"%@",call.callState);
-                    if (cc.currentCalls.count != 0)
-                    {
-                        [self performSelectorOnMainThread:@selector(putActiveCallOnHold) withObject:nil waitUntilDone:NO];
-                    }
-                };
-            }
-
-            [self refreshCallViews];
-            
-            UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
-            center.delegate = self;
-            [center requestAuthorizationWithOptions:(UNAuthorizationOptionBadge | UNAuthorizationOptionSound | UNAuthorizationOptionAlert)
-                                  completionHandler:^(BOOL granted, NSError * _Nullable error) {
-                                      if (granted)
-                                          NSLog(@"\n\nUser Notification authorization granted\n");
-                                      else
-                                          NSLog(@"\n\nUser Notification authorization granted\n");
-                                  }];
-
-            int errorIndex = 0;
-            BOOL success = ali::xml::parse(_sipAccount, sip_account, &errorIndex);
-            ali_assert(success);
-            
-            // accounts are saved persistently, in this demo we always create them
-            // again. The account ID's are in the XML above
-            if(_softphone->registration()->getAccount("sip"_s) != nullptr)
-                _softphone->registration()->deleteAccount("sip"_s);
-            
-            _softphone->registration()->saveAccount(_sipAccount);
-            
-            // we use a single-account configuration in this example, make sure account
-            // with our id "sip" is set as default
-            
-            _softphone->registration()->updateAll();
-            
-            [Softphone_iOS sharedInstance].delegate = self;
-            [self registerForPushNotifications];
-        }
-        else {
-            switch (error.code) {
-                case LicensingManagementErrorCode::LicenseInvalid:
-                    NSLog(@"Invalid License");
-                    break;
-                    
-                case LicensingManagementErrorCode::LicenseMissing:
-                    NSLog(@"License Missing");
-                    break;
-                    
-                default:
-                    break;
-            }
-        }
-    }
-    else {
-        NSLog(@"Failed to load the content of file");
-        return;
-    }
-}
-
-// Scene UI is connected after the process-wide SDK has been initialized.
 - (void)connectWindow:(UIWindow *)window
 {
+    if (window == nil || (self.window != nil && self.window != window))
+        return;
+
+    // Initialize once, before connecting controllers that access the SDK.
+    if (_softphone == nullptr)
+    {
+        self.missedCallNotificationQueue = dispatch_queue_create("missed.call.notification.queue", DISPATCH_QUEUE_SERIAL);
+        self.pendingWorkItems = [NSMutableDictionary dictionary];
+
+
+        _stateChangeDelegates = [NSHashTable weakObjectsHashTable];
+        _sourceChangeDelegates = [NSHashTable weakObjectsHashTable];
+        _targetChangeDelegates = [NSHashTable weakObjectsHashTable];
+
+        NSString *filePath = [[NSBundle mainBundle] pathForResource:@"provisioning" ofType:@"xml"];
+
+        NSError *error = nil;
+        NSString *fileContents = [NSString stringWithContentsOfFile:filePath
+                                                             encoding:NSUTF8StringEncoding
+                                                                error:&error];
+        if (fileContents)
+        {
+            // initialize the SDK with the SaaS license
+            if ([self initialize:fileContents error:&error])
+            {
+                // obtain the SDK instance
+                _softphone = Softphone::instance();
+
+                Softphone::Preferences & preferences = _softphone->settings()->getPreferences();
+                preferences.trafficLogging.set(true);
+                preferences.echoSuppressionEnabled.set(true);
+                preferences.volumeBoostPlayback.set(1);
+                preferences.volumeBoostMicrophone.set(3);
+                preferences.maxNumberOfConcurrentCalls.overrideDefault(3);
+
+                _softphoneObserverProxy = new SoftphoneObserverProxy(self);
+                _softphone->setObserver(_softphoneObserverProxy);
+
+                [self setupCallRedirectionProxies];
+                [self setupBadgeCountChange];
+
+                bool const hasCT = NSClassFromString(@"CTCallCenter") != nil;
+
+                if(hasCT && !([CXProvider class] && preferences.useCallKit.get()))
+                {
+                    CTCallCenter *cc = [[CTCallCenter alloc] init];
+                    cc.callEventHandler = ^(CTCall* call)
+                    {
+                        NSLog(@"%@",call.callState);
+                        if (cc.currentCalls.count != 0)
+                        {
+                            [self performSelectorOnMainThread:@selector(putActiveCallOnHold) withObject:nil waitUntilDone:NO];
+                        }
+                    };
+                }
+
+                UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
+                center.delegate = self;
+                [center requestAuthorizationWithOptions:(UNAuthorizationOptionBadge | UNAuthorizationOptionSound | UNAuthorizationOptionAlert)
+                                      completionHandler:^(BOOL granted, NSError * _Nullable error) {
+                                          if (granted)
+                                              NSLog(@"\n\nUser Notification authorization granted\n");
+                                          else
+                                              NSLog(@"\n\nUser Notification authorization granted\n");
+                                      }];
+
+                int errorIndex = 0;
+                BOOL success = ali::xml::parse(_sipAccount, sip_account, &errorIndex);
+                ali_assert(success);
+
+                // accounts are saved persistently, in this demo we always create them
+                // again. The account ID's are in the XML above
+                if(_softphone->registration()->getAccount("sip"_s) != nullptr)
+                    _softphone->registration()->deleteAccount("sip"_s);
+
+                _softphone->registration()->saveAccount(_sipAccount);
+
+                // we use a single-account configuration in this example, make sure account
+                // with our id "sip" is set as default
+
+                _softphone->registration()->updateAll();
+
+                [Softphone_iOS sharedInstance].delegate = self;
+                [self registerForPushNotifications];
+            }
+            else {
+                switch (error.code) {
+                    case LicensingManagementErrorCode::LicenseInvalid:
+                        NSLog(@"Invalid License");
+                        break;
+
+                    case LicensingManagementErrorCode::LicenseMissing:
+                        NSLog(@"License Missing");
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
+        else {
+            NSLog(@"Failed to load the content of file");
+        }
+    }
+
     self.window = window;
     self.tabcon = (UITabBarController *)self.window.rootViewController;
     self.regViewController = [self.tabcon.viewControllers objectAtIndex:0];
@@ -262,7 +263,7 @@ ali::string_literal sip_account{"<account id=\"sip\">"
         NSString *errorMsg = ali::mac::str::to_nsstring(e.what());
         NSDictionary *userInfo = @{ NSLocalizedDescriptionKey: errorMsg };
         *error = [NSError errorWithDomain:LicensingManagementErrorDomain code: LicensingManagementErrorCode::LicenseMissing userInfo:userInfo];
-    } catch (ali::service_not_found_exception& e)
+    } catch (const ali::exception& e)
     {
         NSString *errorMsg = ali::mac::str::to_nsstring(e.what());
         NSDictionary *userInfo = @{ NSLocalizedDescriptionKey: errorMsg };
@@ -399,9 +400,10 @@ ali::string_literal sip_account{"<account id=\"sip\">"
 
 - (void) toggleSpeaker
 {
-    bool const newSpeaker = _softphone->audio()->getCallAudioRoute() != Softphone::AudioRoute::Speaker;
+    Softphone::CurrentAudioRoute currentAudioRoute = _softphone->audio()->getCallAudioRoute();
+    bool const newSpeaker = currentAudioRoute.type != Softphone::CurrentAudioRoute::Type::Speaker();
+    _softphone->audio()->setCallAudioRoute(newSpeaker ? Softphone::PreferredAudioRoute::Speaker() : Softphone::PreferredAudioRoute::Default());
     
-    _softphone->audio()->setCallAudioRoute(newSpeaker? Softphone::AudioRoute::Speaker : Softphone::AudioRoute::Receiver);
     [self refreshCallViews];
 }
 
@@ -1068,7 +1070,7 @@ ali::string_literal sip_account{"<account id=\"sip\">"
     }
 }
 
-- (void) softphoneAudioRouteChanged:(Softphone::AudioRoute::Type)route
+- (void) softphoneAudioRouteChanged
 {
     [self refreshCallViews];
 }
