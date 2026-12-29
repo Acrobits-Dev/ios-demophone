@@ -47,6 +47,7 @@ class AppDelegate: UIResponder
     
     var registrationService = RegistrationService()
     var callService = CallService()
+    var terminationResourceHandle: ResourceHandle2!
     
 #if VIDEO_FEATURE
     var videoService = VideoService()
@@ -873,7 +874,7 @@ extension AppDelegate: UIApplicationDelegate
         }
         
         sdkState = .terminating
-        SoftphoneBridge.instance().state()?.requestTermination(within: 20) { [weak self] in
+        terminationResourceHandle = SoftphoneBridge.instance().state()?.requestTermination(within: 20) { [weak self] in
             guard let self = self else { return }
             
             self.sdkState = .stopped
